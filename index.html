@@ -1,1 +1,71 @@
-# index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Pay — Dashboard</title>
+  <style>
+    :root {
+      --primary: #1a8fe3;
+      --primary-soft: #e8f4fd;
+      --teal: #1b8a7a;
+      --teal-dark: #146e61;
+      --green: #2e8b57;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #e5e9f0;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --sidebar-w: 270px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      background: none; border: none; font-size: 22px; cursor: pointer;
+      color: var(--text); padding: 6px; border-radius: 6px;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: -0.3px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .timer {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #0ea5e9; color: #fff;
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 14px;
+      border: 2px solid #22c55e;
+    }
+
+    /* Overlay & Sidebar */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      z-index: 40;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    .sidebar {
+      position: fixed; top: 0; bottom
